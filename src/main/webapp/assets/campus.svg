@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="sky" x2="0.25" y2="1">
+    <stop stop-color="#b3daff"/><stop offset=".72" stop-color="#e0f5ff"/><stop offset="1" stop-color="#fff6d6"/>
+  </linearGradient>
+  <linearGradient id="mist">
+    <stop stop-color="#eff6ff" stop-opacity=".62"/>
+    <stop offset=".2" stop-color="#eff7ff" stop-opacity=".94"/>
+    <stop offset=".35" stop-color="#eaf6ff" stop-opacity=".86"/>
+    <stop offset=".6" stop-color="#e5f5ff" stop-opacity=".05"/>
+    <stop offset="1" stop-color="#ecfcff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="hill" x2=".05" y2="1"><stop stop-color="#88daba"/><stop offset="1" stop-color="#4abbac"/></linearGradient>
+  <linearGradient id="lane" x2=".95" y2=".2"><stop stop-color="#bfddff"/><stop offset=".64" stop-color="#82baff"/><stop offset="1" stop-color="#6ba1ff"/></linearGradient>
+  <linearGradient id="fog"><stop stop-color="#edf6ff" stop-opacity=".32"/><stop offset=".3" stop-color="#f0f7ff" stop-opacity=".8"/><stop offset=".6" stop-color="#f0f7ff" stop-opacity="0"/></linearGradient>
+  <pattern id="windows" width="27" height="28" patternUnits="userSpaceOnUse">
+    <rect width="16" height="19" x="6" y="4" rx="1" fill="#83abd5"/><path d="M6 10h16M14 10v13" stroke="#dae9f8" stroke-width="2"/>
+  </pattern>
+  <g id="faculty">
+    <path d="M0 0h232v97H0" fill="#fff6e7"/>
+    <path d="M0 0h232v9H0" fill="#e1dbd9"/>
+    <rect width="216" height="82" x="8" y="9" fill="url(#windows)"/>
+    <path d="M-9 0 17-23h191l32 23Z" fill="#86a7df"/><path d="M-9 0h249" stroke="#5e83bd" stroke-width="5"/>
+    <path d="M33-25v-13h13v13m118 0v-12h11v12" fill="#b5c4db"/>
+    <path d="M37-26h170" stroke="#bdd8ff" stroke-width="4"/>
+  </g>
+  <g id="tree">
+    <path d="M0 0C-53 0-30-96-3-96 26-96 54 0 0 0Z" fill="currentColor"/>
+    <path d="M0 11v-65m0 38-14-12M0-34l10-12" stroke="#338995" stroke-width="4" opacity=".46" stroke-linecap="round"/>
+  </g>
+  <g id="grove">
+    <use href="#tree" transform="translate(4) scale(.67)" color="#72d5b3"/>
+    <use href="#tree" transform="translate(49) scale(.86 1.22)" color="#58bfaf"/>
+    <use href="#tree" transform="translate(86) scale(.72 .96)" color="#95dfaf"/>
+    <use href="#tree" transform="translate(121) scale(1.18 .65)" color="#71ce9f"/>
+    <use href="#tree" transform="translate(168) scale(.65 1.28)" color="#45b4a9"/>
+    <use href="#tree" transform="translate(200) scale(.86 .78)" color="#79d8ac"/>
+  </g>
+  <g id="cloud" fill="#fff">
+    <path d="M0 0q2-12 24-11 8-26 38-20 7-31 43-31t50 35q25-11 37 11 39 0 44 16Z"/>
+    <rect x="56" y="8" width="77" height="4" rx="2"/>
+  </g>
+  <g id="swallow" stroke="#629ad0" fill="none" stroke-linecap="round" stroke-width="3.5">
+    <path d="M0 0q11 0 16 9 4-10 16-11"/>
+  </g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v420H0z"/>
+<circle cx="1370" cy="121" r="76" fill="#fff5be" opacity=".35"/>
+<circle cx="1370" cy="121" r="61" fill="#ffec98"/>
+<g opacity=".86">
+  <use href="#cloud" transform="translate(24 91) scale(.9)"/>
+  <use href="#cloud" transform="translate(550 75) scale(.67)"/>
+  <use href="#cloud" transform="translate(627 230) scale(1.06)"/>
+  <use href="#cloud" transform="translate(1214 141) scale(1.07)"/>
+  <use href="#cloud" transform="translate(1502 83) scale(.85)"/>
+</g>
+<g fill="#fff" opacity=".66">
+  <path d="m760 108 415-108h-36ZM1172 161l418-160-45 3Z"/>
+  <path d="M111 143H66m702 6h62m441 2h24m227-52h60" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+</g>
+<use href="#swallow" transform="translate(736 97) rotate(-14) scale(.8)"/>
+<use href="#swallow" transform="translate(781 70) scale(.58)"/>
+<use href="#swallow" transform="translate(1300 62) rotate(13) scale(.8)"/>
+<path d="M0 179Q89 197 171 261T571 292C722 287 805 197 897 242S1126 330 1320 224Q1499 99 1600 142V420H0Z" fill="#b1d8f6"/>
+<path d="M0 277Q70 225 191 268T636 294Q754 209 880 271T1237 274Q1493 139 1600 215V420H0Z" fill="#99d6dc"/>
+<g opacity=".9">
+  <use href="#faculty" transform="translate(1297 226) scale(.88)"/>
+  <use href="#faculty" transform="translate(1481 214) scale(.94)"/>
+  <use href="#faculty" transform="translate(635 301) scale(.56)"/>
+  <use href="#faculty" transform="translate(-74 247) scale(1.1)"/>
+  <g transform="translate(1452 88)">
+    <path d="M0 213V46h70v167Z" fill="#fff3df"/>
+    <path d="M70 46 88 57v148l-18 8" fill="#ecbc9f"/>
+    <path d="M-7 48 34-6l43 54Z" fill="#688fda"/><path d="M34-6 77 48l17 10Z" fill="#4d75c0"/>
+    <path d="M34-6v-38" stroke="#486bb6" stroke-width="3"/>
+    <path d="M35-44q15 4 30 0l-1 18q-15 4-29 0" fill="#ff9068"/>
+    <path d="M-6 48h82M-6 106h82" stroke="#6e93cd" stroke-width="6"/>
+    <path d="M9 117h52v87H9Z" fill="#ffb68c"/>
+    <path d="M19 184v-55m16 55v-55m16 55v-55" stroke="#fff9ed" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="35" cy="77" r="20" stroke="#7297d1" stroke-width="5" fill="#fff"/>
+    <path d="M35 65v13l10 6" fill="none" stroke="#5276b4" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</g>
+<use href="#grove" transform="translate(1556 309) scale(.96)"/>
+<use href="#grove" transform="translate(1155 315) scale(1.15 .83)"/>
+<use href="#grove" transform="translate(1418 307) scale(.6)"/>
+<use href="#grove" transform="translate(605 350) scale(.81 .55)"/>
+<use href="#grove" transform="translate(-82 342) scale(1.11)"/>
+<path d="M0 303Q426 403 845 315C1079 264 1153 352 1398 297Q1503 276 1600 292V420H0Z" fill="url(#hill)"/>
+<path d="M0 341Q345 387 707 353T1244 316Q1506 281 1600 303V420H0Z" fill="#c3ec98"/>
+<path d="M0 386Q298 313 652 378T1600 316V420H0Z" fill="#94dba9"/>
+<path d="M0 420C504 430 807 366 895 344S1410 269 1600 325V420" fill="url(#lane)"/>
+<g fill="none" stroke="#fff" opacity=".87">
+  <path d="M235 425Q706 407 922 354T1600 334" stroke-width="3"/>
+  <path d="M616 425Q1208 274 1600 350" stroke-width="4"/>
+  <path d="M850 427Q1254 315 1600 377" stroke-width="5"/>
+  <path d="M1116 426Q1344 368 1600 411" stroke-width="6"/>
+</g>
+<path fill="url(#mist)" d="M0 0h1600v420H0z"/>
+<path fill="url(#fog)" d="M0 0h1600v420H0z"/>
+</svg>

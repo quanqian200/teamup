@@ -1,7 +1,44 @@
-<%@ page pageEncoding="UTF-8" %><svg viewBox="0 0 300 154" fill="none" stroke="#1c2545" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<ellipse cx="155" cy="136" rx="80" ry="6" fill="currentColor" opacity=".22" stroke="none"/>
+<%@ page pageEncoding="UTF-8" %><svg viewBox="0 0 380 180" fill="none" stroke="#1c2545" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<% if(c.getId()==1){ %>
+<g class="scenery">
+  <g fill="none" stroke="#fff" opacity=".84" stroke-width="2.3">
+    <path d="M-140 152H-12V155Q77 156 116 85T227 60Q300 137 392 115T560 59" stroke-dasharray="6 6"/>
+    <path d="m59 50 28-21 33 14-26 22-35-15v32l35 16 26-22V43M94 65v33"/>
+  </g>
+  <g transform="translate(291 95) rotate(13)" stroke="#5d77cf">
+    <path d="m0 0 35 51H0Z" fill="#fef0a4"/><path d="M9 29v12h9Z" fill="#becdff"/>
+    <path d="M0 9h4m-4 12h4m8 30v-4m10 4v-4" stroke-width="1.8"/>
+  </g>
+  <path d="M85 123q3 3 11 0t15 0m-16 2-5 14m14-14q-4 17 2 13m166-103 14 20m-16-1 19-17m3-7q4-7 7-3t-7 10h8" stroke="#5975c9" stroke-width="3.2"/>
+</g>
+<% } else if(c.getId()==2){ %>
+<g class="scenery">
+  <g stroke="white" opacity=".95" stroke-width="2.5">
+    <path d="M-110 94h143l22-26h91m79 61h85l27-18h164M63 152h34l18-19m132-46h43l20-23h41"/>
+    <circle cx="60" cy="152" r="4"/><circle cx="350" cy="64" r="4"/>
+  </g>
+  <g stroke="#248b80" stroke-width="4" transform="rotate(-14 80 50)">
+    <path d="M76 32Q65 31 67 43T58 57q10 2 8 13t9 11m18-49q10 0 9 12t9 13q-10 2-9 13t-10 11"/>
+  </g>
+  <path d="m297 104 35 17-14 5 8 13-8 5-8-14-10 11Z" fill="white" stroke="#315876"/>
+  <path stroke="#26998e" stroke-width="5" d="M61 119h13m7 0h7m-18 10h16m218-77 10-15m1 15 10-15"/>
+</g>
+<% } else { %>
+<g class="scenery">
+  <g fill="#fff8eb" stroke="none">
+    <path d="M-180 70H-83Q-35 66-15 108q25-12 47 10 21-1 30 18 11-9 27-4 8-25 31-20l44 26 47 9q31-13 43 4 22-38 55-13 5-27 34-26 8-26 51-20q60-40 200 9v120H-180Z"/>
+  </g>
+  <path stroke="white" stroke-width="2.4" stroke-dasharray="5 6" d="M-100 98-8 107Q73 120 94 53t86-34m42 108q79-8 170-79t140-10"/>
+  <g transform="translate(82 54) rotate(-27)" stroke="#9a5862">
+    <circle r="18" fill="#ffbc47"/>
+    <path d="M-16-7Q-58 0-1 5 54 4 17-7M-17-2q14 4 34 0" fill="#ffed8e"/>
+  </g>
+  <path d="M288 77q15-2 17-19 1 16 15 19-13 2-15 16-3-14-17-16Z" fill="#fff3ab" stroke="#e28d52" stroke-width="2"/>
+</g>
+<% } %>
+<g transform="translate(40 13)"><ellipse cx="155" cy="136" rx="80" ry="6" fill="currentColor" opacity=".22" stroke="none"/>
 <g class="bits">
-<path d="M249 46q2 10 11 12-9 2-11 12-2-10-11-12 10-2 11-12Zm-168 42q2 8 9 10-7 2-9 10-2-8-9-10 7-2 9-10Z" fill="#ffda43" stroke-width="2.2"/>
+<path d="M239 41q2 10 11 12-9 2-11 12-2-10-11-12 10-2 11-12Zm-169 41q2 8 9 10-7 2-9 10-2-8-9-10 7-2 9-10Z" fill="#ffda43" stroke-width="2.2"/>
 <path d="m80 69 9 4m-3-14 9 8m125 40 8-4m-4 13 12-1" stroke="currentColor" stroke-width="4"/>
 <circle cx="223" cy="30" r="3" fill="white" stroke-width="2"/>
 </g>
@@ -12,7 +49,7 @@
 <rect x="105" y="23" width="91" height="101" rx="9" fill="#fff"/>
 <path d="M121 43h60m-60 15h60m-60 15h60m-60 15h60m-60 15h60m-60-60v60m15-60v60m15-60v60m15-60v60m15-60v60" stroke="#d4dfff" stroke-width="1.5"/>
 <path d="M116 81h71m-4-4 4 4-4 4m-47 24V36m-4 4 4-4 4 4" stroke-width="2"/>
-<path d="M116 55q15 76 39 22t30-27" stroke="#4262ff" stroke-width="4"/>
+<path d="M116 55q15 76 39 22t30-27" class="plot" stroke="#4262ff" stroke-width="4"/>
 <circle cx="164" cy="58" r="5" fill="#ffbc43" stroke-width="2"/>
 <path d="M96 46h12m-12 19h12m-12 19h12m-12 19h12" stroke-width="4"/>
 </g>
@@ -58,6 +95,4 @@
 </g>
 </g>
 <% } %>
-</svg>
-
-
+</g></svg>

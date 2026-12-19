@@ -1,0 +1,35 @@
+<%@ page pageEncoding="UTF-8" %>
+<div class="cheer" aria-hidden="true">
+<svg viewBox="0 0 580 260" fill="none" stroke="#182141" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <g class="cheer-buddies" transform="translate(25 0)">
+    <use href="assets/mascots.svg#buddy2" width="144" height="144" x="309" y="132" transform="rotate(5 380 205)"/>
+    <use href="assets/mascots.svg#buddy3" width="137" height="137" x="410" y="142" transform="rotate(12 478 212)"/>
+    <g transform="translate(418 131) scale(.68)"><path d="M0 0q-8-17-17-9t10 22L8 25 20 6Q32-16 19-17 9-19 0 0" fill="#ff7695"/></g>
+  </g>
+  <g class="caller">
+    <use href="assets/mascots.svg#buddy1" width="227" height="227" x="131" y="43" transform="translate(492 0) scale(-1 1)"/>
+    <path d="M284 222q12 15 22 51M219 224l-24 53M213 202q-8 35-59 18" stroke-width="15"/>
+    <path d="M301 181q39 11 74-67" stroke-width="14"/>
+    <g fill="white" transform="translate(372 103) rotate(22)">
+      <path d="M-11 6q-22-19-13-23 5-2 11 6-11-31 0-29 3 1 8 17-1-23 6-23t4 23q9-22 15-14t-6 24q14-13 16-3T10 6Z"/>
+      <rect x="-12" y="2" width="25" height="8" rx="4"/>
+    </g>
+    <g class="horn">
+      <g transform="translate(192 194) rotate(18)">
+        <path d="M-19 3h24v62q-11 4-19 0Z" fill="#4c62cb"/>
+        <rect x="-38" y="-19" width="62" height="38" rx="12" fill="#ff8a50"/>
+        <path d="M-94-58Q-59-24-12-21V21Q-59 24-94 58Z" fill="#fff8e9"/>
+        <path d="M-92 27-14 11v9q-50 6-78 35" fill="#ffdfa7" stroke="none"/>
+        <ellipse cx="-94" rx="24" ry="58" fill="#ffbe44"/>
+        <ellipse cx="-95" rx="14" ry="42" fill="#c67445"/>
+        <path d="M-13-20v40"/>
+        <path d="M6 23c19 2 15 25 7 27-10 9-39 8-39-3q-6-5-1-13-2-14 17-11Z" fill="#fff"/>
+        <path d="M-26 34h11m-11 10h10"/>
+      </g>
+      <path stroke="#3f62ed" stroke-width="8" d="m36 121 28 16M8 152l31-3m-16 45 18-13"/>
+    </g>
+  </g>
+  <path d="M128 39q4 18 20 21-17 2-20 21-3-18-19-21 17-4 19-21Zm298 28q3 12 15 15-12 2-15 16-3-14-14-16 13-3 14-15Z" fill="#ffd63e"/>
+  <path d="m326 43 9-24m7 36 23-16m-7 24 17-6" stroke="#ff9157" stroke-width="7"/>
+</svg>
+</div>

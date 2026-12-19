@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#17213e" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+  <g id="look">
+    <g fill="white"><ellipse cx="40" cy="49" rx="10" ry="15"/><ellipse cx="60" cy="49" rx="10" ry="15"/></g>
+    <g fill="#17213e"><ellipse cx="43" cy="50" rx="3.4" ry="7"/><ellipse cx="63" cy="50" rx="3.4" ry="7"/></g>
+    <path d="M41 69q9 12 19 0" fill="none"/>
+  </g>
+</defs>
+<symbol id="buddy1" viewBox="0 0 100 100">
+  <g transform="rotate(-9 50 50)">
+    <path d="M10 57C10-14 90-14 90 57" fill="none" stroke-width="6"/>
+    <rect x="14" y="19" width="72" height="68" rx="16" fill="#4b71ff"/>
+    <rect x="4" y="43" width="14" height="30" rx="7" fill="#ffc949"/>
+    <rect x="82" y="43" width="14" height="30" rx="7" fill="#ffc949"/>
+    <path d="M22 35q1-9 12-9" fill="none" stroke="#9fbbff"/>
+    <use href="#look"/>
+  </g>
+</symbol>
+<symbol id="buddy2" viewBox="0 0 100 100">
+  <g transform="rotate(8 50 50)">
+    <path d="M37 17C40 1 60 1 63 17 75 8 91 23 83 37 99 39 100 62 83 63 90 78 78 91 63 83 60 99 40 99 37 83 23 93 9 78 17 63 1 61 1 39 17 37 9 23 23 8 37 17Z" fill="#ff9446"/>
+    <path d="M24 31q0-6 6-7" fill="none" stroke="#ffda8f"/>
+    <use href="#look"/>
+  </g>
+</symbol>
+<symbol id="buddy3" viewBox="0 0 100 100">
+  <g transform="rotate(-6 50 50)">
+    <path d="M35 19q15-24 30 0l28 50q8 19-13 19H20Q0 88 7 69Z" fill="#61ddbb"/>
+    <path d="M34 34l8-12" stroke="#b9ffe9"/>
+    <g fill="#fff"><circle cx="33" cy="56" r="16"/><circle cx="67" cy="56" r="16"/></g>
+    <g fill="#17213e"><ellipse cx="36" cy="56" rx="3" ry="6"/><ellipse cx="70" cy="56" rx="3" ry="6"/></g>
+    <path d="M43 74q6 8 14 0" fill="none"/>
+  </g>
+</symbol>
+<symbol id="buddy4" viewBox="0 0 100 100">
+  <path d="M15 44 18 13l21 14q11-3 22 0l21-14 3 31Q101 89 50 89T15 44Z" fill="#f8a4c4"/>
+  <use href="#look"/><path d="M8 57l14 2m-12 9 12-3m70-8-14 2m12 9-12-3" fill="none"/>
+</symbol>
+<symbol id="buddy5" viewBox="0 0 100 100">
+  <path d="M40 14q10-17 20 0l9 17 19 3q15 4 4 15L78 63l3 20q2 13-11 8L50 81 30 91q-13 5-11-8l3-20L8 49Q-3 38 12 34l19-3Z" fill="#ffd656"/>
+  <use href="#look"/>
+</symbol>
+</svg>

@@ -64,71 +64,189 @@
     });
   }
 
+  // Only presentation preferences and public example competition IDs are stored.
+  const prefs = {
+    read(key) {
+      try { return localStorage.getItem('teamup.' + key); }
+      catch { return null; }
+    },
+    write(key, value) {
+      try { localStorage.setItem('teamup.' + key, value); return true; }
+      catch { return false; }
+    }
+  };
   const items = all('.item');
   const enter = (list, initial = false) => {
-    list.slice(0, 15).forEach((item, i) => {
+    list.slice(0, 12).forEach((item, i) => {
       animate(item, [
-        { opacity: 0, translate: '0 18px', scale: '.98' },
+        { opacity: 0, translate: '0 15px', scale: '.98' },
         { opacity: 1, translate: '0 0', scale: '1' }
-      ], { duration: initial ? 580 : 360, delay: (initial ? 155 : 0) + i*65, fill: 'backwards' });
+      ], { duration: initial ? 500 : 300, delay: (initial ? 120 : 0) + i*46, fill: 'backwards' });
     });
   };
-  enter(items.filter(item => !item.hidden), true);
-  const search = $('.search');
-  if (search) {
-    const field = search.querySelector('input');
-    const filters = all('[data-filter]');
-    const preset = new URL(location.href).searchParams.get('event');
-    const competition = $('input[name=competition]');
-    let autoFilled = true;
-    competition?.addEventListener('input', () => autoFilled = false);
-    const applySearch = (replay = false) => {
-      const query = field.value.trim().toLowerCase();
-      if (preset) {
-        const value = field.value.trim() === preset ? preset : '';
-        if (competition && autoFilled) competition.value = value;
-        all('input[name=event]').forEach(input => input.value = value);
+  // Measure after the responsive grid settles. No truncation without JS.
+  if ('ResizeObserver' in window && $('.team')) {
+    const clamp = new ResizeObserver(entries => {
+      const changed = new Set(entries.map(entry => entry.target.closest('.team')));
+      for (const team of changed) {
+        if (team.hidden || team.classList.contains('expanded')) continue;
+        const clipped = Array.from(team.querySelectorAll('h3, .facts span, .description p'))
+          .some(text => text.scrollHeight > text.clientHeight + 1);
+        team.querySelector('.expand').hidden = !clipped;
       }
-      const entering = [];
-      let count = 0;
-      for (const item of items) {
-        const visible = item.dataset.text.toLowerCase().includes(query);
-        if (visible) count++;
-        if (visible && (item.hidden || replay)) entering.push(item);
-        item.hidden = !visible;
-      }
-      filters.forEach(link => {
-        if (link.dataset.filter === query) link.setAttribute('aria-current', 'page');
-        else link.removeAttribute('aria-current');
+    });
+    all('.team').forEach(team => {
+      const button = team.querySelector('.expand');
+      team.classList.add('compact');
+      team.querySelectorAll('h3, .facts span, .description p').forEach(text => clamp.observe(text));
+      button.addEventListener('click', () => {
+        const expanded = team.classList.toggle('expanded');
+        button.setAttribute('aria-expanded', expanded);
+        button.textContent = expanded ? '收起详情' : '展开详情';
+        if (!expanded && team.getBoundingClientRect().top < 0) {
+          team.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+        }
       });
-      $('.empty').hidden = count > 0;
-      $('#count').textContent = '找到 ' + count + ' 项结果';
-      enter(entering);
+    });
+  }
+  const modes = all('[data-mode]');
+  if (modes.length && items.length) {
+    const setMode = mode => {
+      $('.rows').classList.toggle('list', mode === 'list');
+      modes.forEach(button => button.setAttribute('aria-pressed', button.dataset.mode === mode));
     };
-    field.addEventListener('input', () => applySearch());
-    const commit = () => {
-      const url = new URL(search.action);
-      if (field.value.trim()) url.searchParams.set(field.value.trim() === preset ? 'event' : field.name, field.value.trim());
-      history.replaceState(null, '', url);
+    $('.view-switch').hidden = false;
+    setMode(prefs.read('view') === 'list' ? 'list' : 'grid');
+    modes.forEach(button => button.addEventListener('click', () => {
+      const visible = items.filter(item => !item.hidden).slice(0, 18);
+      const before = visible.map(item => item.getBoundingClientRect());
+      setMode(button.dataset.mode);
+      prefs.write('view', button.dataset.mode);
+      const after = visible.map(item => item.getBoundingClientRect());
+      visible.forEach((item, i) => {
+        const dx = before[i].left - after[i].left;
+        const dy = before[i].top - after[i].top;
+        animate(item, [
+          { translate: dx + 'px ' + dy + 'px', opacity: .4, scale: '.94' },
+          { translate: '0 0', opacity: 1, scale: '1' }
+        ], { duration: 410 });
+      });
+    }));
+  }
+
+  const search = $('.search');
+  const field = search?.querySelector('input');
+  const filters = all('[data-filter]');
+  const preset = new URL(location.href).searchParams.get('event');
+  const competition = $('input[name=competition]');
+  const scopes = all('[data-scope]');
+  const savedFilter = $('.saved-filter');
+  const empty = $('.empty h3');
+  const defaultMessage = empty.textContent;
+  let scope = '', onlySaved = false, autoFilled = true;
+  const saved = new Set((prefs.read('saved') || '').split(',').filter(Boolean));
+
+  function updateBookmarks() {
+    let total = 0;
+    for (const item of items) {
+      const button = item.querySelector('.bookmark');
+      const active = saved.has(item.dataset.contest);
+      button.hidden = false;
+      button.setAttribute('aria-pressed', active);
+      button.title = active ? '取消收藏' : '收藏到此浏览器';
+      if (active) total++;
+    }
+    savedFilter.hidden = false;
+    savedFilter.querySelector('span').textContent = total || '';
+  }
+
+  function applySearch(replay = false) {
+    const query = field ? field.value.trim().toLowerCase() : '';
+    if (preset && field) {
+      const value = field.value.trim() === preset ? preset : '';
+      if (competition && autoFilled) competition.value = value;
+      all('input[name=event]').forEach(input => input.value = value);
+    }
+    const entering = [];
+    let count = 0;
+    for (const item of items) {
+      const visible = (!scope || item.dataset.state === scope)
+        && (!onlySaved || saved.has(item.dataset.contest))
+        && (!query || item.dataset.text.toLowerCase().includes(query));
+      if (visible) count++;
+      if (visible && (item.hidden || replay)) entering.push(item);
+      item.hidden = !visible;
+    }
+    filters.forEach(link => {
+      if (link.dataset.filter === query && !onlySaved) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    });
+    scopes.forEach(button => button.setAttribute('aria-pressed', scope === button.dataset.scope));
+    savedFilter?.setAttribute('aria-pressed', onlySaved);
+    empty.textContent = onlySaved && !saved.size ? '还没有收藏赛事' :
+      scope ? '这个分类下暂无匹配结果' : defaultMessage;
+    $('.empty').hidden = count > 0;
+    $('#count').textContent = '找到 ' + count + ' 项结果';
+    enter(entering);
+  }
+
+  function commitSearch() {
+    const url = new URL(search.action);
+    const keyword = field.value.trim();
+    if (keyword) url.searchParams.set(keyword === preset ? 'event' : field.name, keyword);
+    history.replaceState(null, '', url);
+    applySearch(true);
+  }
+
+  if (savedFilter) {
+    updateBookmarks();
+    items.forEach(item => {
+      const button = item.querySelector('.bookmark');
+      button.addEventListener('click', () => {
+        const id = item.dataset.contest;
+        if (saved.has(id)) saved.delete(id);
+        else saved.add(id);
+        const persisted = prefs.write('saved', [...saved].join(','));
+        updateBookmarks();
+        applySearch();
+        if (item.hidden) savedFilter.focus({preventScroll:true});
+        if (!persisted) savedFilter.title = '浏览器未允许存储，收藏只在本页有效';
+        animate(button, [{scale:'.82'}, {scale:'1.24',rotate:'10deg'}, {scale:'1'}], {duration:350});
+      });
+    });
+    savedFilter.addEventListener('click', () => {
+      onlySaved = !onlySaved;
+      field.value = '';
+      commitSearch();
+    });
+  }
+  if (scopes.length && items.length) {
+    $('.scopes').hidden = false;
+    scopes.forEach(button => button.addEventListener('click', () => {
+      scope = button.dataset.scope;
       applySearch(true);
-    };
+    }));
+  }
+  if (search) {
+    competition?.addEventListener('input', () => autoFilled = false);
+    field.addEventListener('input', () => applySearch());
     search.addEventListener('submit', event => {
       event.preventDefault();
-      commit();
+      commitSearch();
       field.blur();
-      if (matchMedia('(max-width: 680px)').matches) {
-        $('#results').scrollIntoView({behavior: reduced.matches ? 'instant' : 'smooth'});
-      }
     });
     filters.forEach(link => link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
+      onlySaved = false;
       field.value = link.dataset.filter;
-      commit();
+      commitSearch();
       animate(link, [{scale:'.9'}, {scale:'1.05'}, {scale:'1'}], {duration:330});
     }));
-    window.addEventListener('pageshow', () => applySearch());
   }
+  applySearch();
+  window.addEventListener('pageshow', () => applySearch());
+  enter(items.filter(item => !item.hidden), true);
 
   const dialog = $('dialog');
   if (typeof dialog.showModal === 'function') {
@@ -178,4 +296,23 @@
 })();
 
 
-if (sessionStorage.getItem('teamupLive') === '1') { const l = document.querySelector('link[href*="teamup.css"]'); if (l) { const u = l.href.split('?')[0]; let previous; l.href = u + '?live=' + Date.now(); setInterval(async () => { try { const s = await fetch(u, {cache:'no-store'}).then(r => r.text()); if (previous !== undefined && s !== previous) l.href = u + '?live=' + Date.now(); previous = s; } catch (_) {} }, 1200); } }
+// The local live-style preview stays opt-in and uses the current CSS URL.
+try {
+  if (sessionStorage.getItem('teamupLive') === '1') {
+    const link = document.querySelector('link[href*="teamup.css"]');
+    const url = new URL(link.href);
+    let previous;
+    setInterval(async () => {
+      if (document.hidden) return;
+      try {
+        const response = await fetch(url, {cache:'no-store'});
+        if (!response.ok) return;
+        const text = await response.text();
+        if (previous !== undefined && text !== previous) {
+          link.href = url.href + '&live=' + Date.now();
+        }
+        previous = text;
+      } catch { /* The local server may be restarting. */ }
+    }, 1200);
+  }
+} catch { /* Storage disabled. */ }

@@ -97,7 +97,7 @@ public class AppServlet extends HttpServlet {
   }
 
   public record Team(long id, String name, String competition, String description,
-                     String owner, boolean mine, String status) {}
+                     String owner, boolean mine, String status, long members) {}
   public record Review(long id, String team, String applicant, String status) {}
 
   @Override
@@ -108,7 +108,9 @@ public class AppServlet extends HttpServlet {
     List<Team> teams = new ArrayList<>();
     List<Review> reviews = new ArrayList<>();
     String sql = """
-        SELECT t.id,t.name,t.competition,t.description,t.owner_id,u.username,a.status
+        SELECT t.id,t.name,t.competition,t.description,t.owner_id,u.username,a.status,
+               1 + (SELECT COUNT(*) FROM applications joined
+                    WHERE joined.team_id=t.id AND joined.status='已同意') AS member_count
         FROM teams t JOIN users u ON u.id=t.owner_id
         LEFT JOIN applications a ON a.team_id=t.id AND a.user_id=?
         ORDER BY t.id DESC
@@ -118,7 +120,7 @@ public class AppServlet extends HttpServlet {
       try (ResultSet rs=query.executeQuery()) {
         while (rs.next()) {
           teams.add(new Team(rs.getLong(1),rs.getString(2),rs.getString(3),rs.getString(4),
-              rs.getString(6),uid != null && uid == rs.getLong(5),rs.getString(7)));
+              rs.getString(6),uid != null && uid == rs.getLong(5),rs.getString(7),rs.getLong("member_count")));
         }
       }
       if (uid != null) {
