@@ -178,3 +178,4 @@
 })();
 
 
+if (sessionStorage.getItem('teamupLive') === '1') { const l = document.querySelector('link[href*="teamup.css"]'); if (l) { const u = l.href.split('?')[0]; let previous; l.href = u + '?live=' + Date.now(); setInterval(async () => { try { const s = await fetch(u, {cache:'no-store'}).then(r => r.text()); if (previous !== undefined && s !== previous) l.href = u + '?live=' + Date.now(); previous = s; } catch (_) {} }, 1200); } }
