@@ -1,0 +1,101 @@
+<%@ page pageEncoding="UTF-8" %><button class="play" type="button" aria-label="让小队跳起来">
+<svg class="scene" viewBox="0 0 600 320" fill="none" stroke="#151e3d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<defs>
+  <path id="spark" d="M0-19Q3-2 16 0Q2 3 0 19Q-3 3-16 0Q-3-3 0-19Z" fill="#ffda44"/>
+  <g id="boot">
+    <path d="M-7-4h15l2 14q26-6 27 13H-9Z" fill="white"/>
+    <path d="M-9 19h46v6H-9Z" fill="#172140"/>
+    <path d="m16 10 1 4m6-4 1 4"/>
+  </g>
+  <g id="mitten" fill="white">
+    <path d="M-9 4Q-24-8-20-13q3-5 10 2-8-21-1-22 4-1 8 13-2-19 5-18 4 0 3 17 5-15 10-11 4 2-2 18 9-9 11-2 1 5-15 20Z"/>
+    <rect x="-11" y="0" width="23" height="8" rx="4"/>
+  </g>
+  <g id="face">
+    <ellipse cx="-16" cy="-5" rx="14" ry="22" fill="white"/>
+    <ellipse cx="13" cy="-5" rx="14" ry="22" fill="white"/>
+    <g class="eyes" fill="#151e3d" stroke="none">
+      <ellipse cx="-12" cy="-3" rx="7.3" ry="12.5"/><ellipse cx="17" cy="-3" rx="7.3" ry="12.5"/>
+      <circle cx="-10" cy="-9" r="2.5" fill="white"/><circle cx="19" cy="-9" r="2.5" fill="white"/>
+    </g>
+    <path fill="#151e3d" d="M-14 23Q0 28 18 20Q14 39 3 39Q-8 39-14 23Z"/>
+    <path fill="#ff8787" stroke="none" d="M-7 32q10-6 17 2-9 8-17-2"/>
+    <path stroke="#ff9079" stroke-width="5" d="m-37 12-4 7m13-7-4 7m65-8-4 7m14-7-4 7"/>
+  </g>
+  <g id="petals"><circle cx="48.00" cy="0.00" r="19"/><circle cx="41.57" cy="24.00" r="19"/><circle cx="24.00" cy="41.57" r="19"/><circle cx="0.00" cy="48.00" r="19"/><circle cx="-24.00" cy="41.57" r="19"/><circle cx="-41.57" cy="24.00" r="19"/><circle cx="-48.00" cy="0.00" r="19"/><circle cx="-41.57" cy="-24.00" r="19"/><circle cx="-24.00" cy="-41.57" r="19"/><circle cx="-0.00" cy="-48.00" r="19"/><circle cx="24.00" cy="-41.57" r="19"/><circle cx="41.57" cy="-24.00" r="19"/><circle r="47"/></g>
+</defs>
+<g class="sky">
+  <path d="M10 123C83-11 205 36 171 67S120 30 176 24" stroke="#526cd8" stroke-width="2.4" stroke-dasharray="6 8"/>
+  <g class="plane" transform="translate(164 1) rotate(-8 35 25)">
+    <path fill="white" d="M1 17 85 3 40 51 31 30Z"/>
+    <path fill="#92abff" d="M31 30 85 3 22 26 17 48Z"/>
+    <path fill="#4e6eff" d="M17 48 31 30 33 37Z"/>
+  </g>
+  <g transform="translate(57 78) rotate(14) scale(.8)"><use class="twinkle" href="#spark"/></g>
+  <g transform="translate(428 40) rotate(12)"><use class="twinkle" href="#spark"/></g>
+  <g transform="translate(567 228) scale(.72)"><use class="twinkle" href="#spark"/></g>
+  <path d="m22 232 11-6m-4 16 15-6M490 90l9-17m1 25 17-9" stroke="#4165fa" stroke-width="6"/>
+  <path d="m554 93 7-14 10 9 6-15" stroke="#ff9254" stroke-width="6"/>
+  <path d="m61 51 3-7m352 52 3 6m-220-4 6-7" stroke="#ff9261" stroke-width="7"/>
+  <circle cx="38" cy="192" r="4" fill="white"/><circle cx="553" cy="270" r="5" fill="#ffb041"/>
+</g>
+<g fill="#a8baf7" opacity=".54" stroke="none">
+  <ellipse cx="135" cy="289" rx="71" ry="6"/><ellipse cx="300" cy="284" rx="81" ry="7"/><ellipse cx="454" cy="293" rx="72" ry="6"/>
+</g>
+<g class="squad">
+<g transform="translate(-17 0)"><g class="runner flower">
+  <path d="M108 185q-30 11-50-33m119 19q42 2 52-35M121 217l-12 34-34-12m73-18 29 43" stroke-width="11"/>
+  <g class="wave"><use href="#mitten" transform="translate(55 149) rotate(-28) scale(.88)"/></g>
+  <use href="#boot" transform="translate(76 240) rotate(113) scale(.84)"/>
+  <use href="#boot" transform="translate(173 260) rotate(-15) scale(.84)"/>
+  <g transform="translate(141 170) rotate(-14)">
+    <use href="#petals" fill="#ff9347" stroke-width="6.6"/>
+    <use href="#petals" fill="#ff994e" stroke="none"/>
+    <use href="#face" transform="translate(6 -3) scale(.91)"/>
+    <path d="M-41-24q-1-7 7-10m6-11q3-6 10-5" stroke="#ffda99" stroke-width="6"/>
+  </g>
+</g>
+</g><g class="runner blue">
+  <path d="M281 183q-5 67-48 48m98-44q15 45 45 55M253 140q-35 2-36 49M375 140q40 2 62-34" stroke-width="14"/>
+  <use href="#boot" transform="translate(234 231) rotate(113) scale(.98)"/>
+  <use href="#boot" transform="translate(363 240) rotate(-27) scale(1.12)"/>
+  <use href="#mitten" transform="translate(217 185) rotate(166) scale(.86)"/>
+  <use href="#mitten" transform="translate(438 108) rotate(34) scale(.93)"/>
+  <g transform="translate(307 134) rotate(-11)">
+    <path d="M-82 5C-82-128 83-128 83 5" stroke-width="12"/>
+    <path d="M-82 5C-82-128 83-128 83 5" stroke="#737ea6" stroke-width="4"/>
+    <rect x="-75" y="-66" width="150" height="136" rx="36" fill="#254adc"/>
+    <rect x="-75" y="-69" width="150" height="131" rx="36" fill="#456aff"/>
+    <path d="M-61-38q4-17 25-18h12" stroke="#89afff" stroke-width="7"/>
+    <use href="#face" transform="translate(8 -7) scale(1.25)"/>
+    <g fill="#202b50">
+      <rect x="-95" y="-18" width="29" height="61" rx="13"/><rect x="67" y="-18" width="27" height="61" rx="13"/>
+    </g>
+    <rect x="-99" y="-12" width="19" height="47" rx="9" fill="#ffcd46"/>
+    <path d="M-92-4v18" stroke="#fff4c7" stroke-width="4"/>
+    <rect x="82" y="-10" width="15" height="45" rx="7" fill="#ffcd46"/>
+  </g>
+</g>
+<g class="runner mint">
+  <path d="M457 235q-7 27-35 30m67-32 18 37m-98-52-26-19m126-5q33 4 44-33" stroke-width="11"/>
+  <use href="#boot" transform="translate(425 264) rotate(61) scale(.81)"/>
+  <use href="#boot" transform="translate(507 268) rotate(-27) scale(.85)"/>
+  <use href="#mitten" transform="translate(553 161) rotate(23) scale(.84)"/>
+  <use href="#mitten" transform="translate(384 199) rotate(-64) scale(.77)"/>
+  <g transform="translate(476 199) rotate(9)">
+    <path d="M-27-56Q0-105 28-55L66 12Q85 50 43 50H-43Q-86 50-66 12Z" fill="#5cd9af"/>
+    <path d="m-26-37 7-13q5-9 12-11" stroke="#a6f8cc" stroke-width="6"/>
+    <g transform="translate(0 5)">
+      <g fill="white" stroke-width="4.5"><circle r="20" cx="-21"/><circle r="20" cx="21"/></g>
+      <g class="eyes" fill="#151e3d"><ellipse cx="-18" rx="4" ry="8"/><ellipse cx="24" rx="4" ry="8"/></g>
+      <path d="M-10 24q9 12 20-1M-41-1l-7-1m90 1 7-1"/>
+    </g>
+  </g>
+</g>
+</g>
+</svg>
+</button>
+
+
+
+

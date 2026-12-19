@@ -1,0 +1,63 @@
+<%@ page pageEncoding="UTF-8" %><svg viewBox="0 0 300 154" fill="none" stroke="#1c2545" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse cx="155" cy="136" rx="80" ry="6" fill="currentColor" opacity=".22" stroke="none"/>
+<g class="bits">
+<path d="M249 46q2 10 11 12-9 2-11 12-2-10-11-12 10-2 11-12Zm-168 42q2 8 9 10-7 2-9 10-2-8-9-10 7-2 9-10Z" fill="#ffda43" stroke-width="2.2"/>
+<path d="m80 69 9 4m-3-14 9 8m125 40 8-4m-4 13 12-1" stroke="currentColor" stroke-width="4"/>
+<circle cx="223" cy="30" r="3" fill="white" stroke-width="2"/>
+</g>
+<% if(c.getId()==1){ %>
+<g class="model">
+<g transform="rotate(-10 150 80)">
+<rect x="99" y="28" width="92" height="101" rx="9" fill="#456aff"/>
+<rect x="105" y="23" width="91" height="101" rx="9" fill="#fff"/>
+<path d="M121 43h60m-60 15h60m-60 15h60m-60 15h60m-60 15h60m-60-60v60m15-60v60m15-60v60m15-60v60m15-60v60" stroke="#d4dfff" stroke-width="1.5"/>
+<path d="M116 81h71m-4-4 4 4-4 4m-47 24V36m-4 4 4-4 4 4" stroke-width="2"/>
+<path d="M116 55q15 76 39 22t30-27" stroke="#4262ff" stroke-width="4"/>
+<circle cx="164" cy="58" r="5" fill="#ffbc43" stroke-width="2"/>
+<path d="M96 46h12m-12 19h12m-12 19h12m-12 19h12" stroke-width="4"/>
+</g>
+<g transform="rotate(27 194 89)">
+<rect x="183" y="37" width="21" height="82" rx="4" fill="#ffbf3e"/>
+<path d="M183 54V43q0-6 6-6h9q6 0 6 6v11Z" fill="#ff906f"/>
+<path d="M183 50h21v9h-21Z" fill="white"/>
+<path d="M183 114h21l-10 21Z" fill="#ffead1"/>
+<path d="M190 128h8l-4 7Z" fill="#192349"/>
+<path d="M190 65v42" stroke="#fff4b9" stroke-width="4"/>
+</g>
+</g>
+<% } else if(c.getId()==2){ %>
+<g class="model">
+<path d="M92 114 99 43q1-10 11-10h105q10 0 9 11l-9 70Z" fill="#38466d"/>
+<path d="M88 114 95 43q1-10 11-10h105q10 0 9 11l-9 70Z" fill="white"/>
+<path d="m98 105 7-62h104l-7 62Z" fill="#25335c"/>
+<path d="M88 114h127l-17 15H77q-7 0-6-8Z" fill="#7592cb"/>
+<path d="M88 111h127l-16 11H71Z" fill="#fff"/>
+<path d="M125 116h22" stroke="#7c8ebe"/>
+<g class="code" stroke-width="6">
+<path d="m135 61-15 12 13 12m43-24 13 12-16 12" stroke="#75f1c2"/>
+<path d="m162 57-14 34" stroke="#ffca52"/>
+</g>
+<g transform="rotate(10 208 53)">
+<rect x="184" y="25" width="50" height="34" rx="8" fill="#5be3b8"/>
+<path d="m195 35 8 7-9 7m16-1h12" stroke-width="3.6"/>
+</g>
+</g>
+<% } else { %>
+<path d="M80 129q-4-20 14-20-1-20 21-18l40-18 9 16-25 26q8 16-11 20h-28q-13 2-20-6Z" fill="white"/>
+<path d="M96 122q0-9 10-10m15 15q4-5 1-11" stroke="#ffd4bd"/>
+<g class="model">
+<g transform="translate(163 73) rotate(41)">
+<path d="M-17 7Q-41 14-38 46l25-13m30-26q24 7 21 39L13 33" fill="#466aff"/>
+<path d="M-14 42Q-16 62 0 77q16-15 14-35Z" fill="#ff9b36"/>
+<path d="M-6 47Q-6 59 0 64q6-7 6-17" fill="#fff373" stroke="none"/>
+<rect x="-16" y="28" width="32" height="16" rx="4" fill="#6373a1"/>
+<path d="M-20 32Q-37-24 0-65 37-24 20 32Z" fill="white"/>
+<path d="M-19-33Q-14-50 0-65q14 15 19 32Z" fill="#ff8054"/>
+<circle r="14" cy="-6" fill="#74b6ff"/><path d="M-7-7q0-6 6-6" stroke="white" stroke-width="4"/>
+<path d="M-20 25h40v8h-40z" fill="#ff8054"/>
+</g>
+</g>
+<% } %>
+</svg>
+
+

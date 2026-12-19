@@ -1,0 +1,40 @@
+<%@ page pageEncoding="UTF-8" %><span class="sr" role="status" id="count"></span>
+</section>
+</main>
+<%
+boolean show= signed ? "create".equals(panel) : "login".equals(panel)||"register".equals(panel);
+%>
+<% if(flash!=null && !show){ %><div class="toast" role="status"><%=h(flash)%><button aria-label="关闭提示"><%=icon("close")%></button></div><% } %>
+<dialog aria-labelledby="panel-title" <%=show?"open":""%>>
+<a class="close" href="<%=route%>" aria-label="关闭"><%=icon("close")%></a>
+<img src="assets/mark.svg" width="46" alt="">
+<h2 id="panel-title"><%=signed?"创建队伍":"欢迎来到 TeamUp"%></h2>
+<% if(!signed){ %>
+<div class="switch">
+<a data-panel="login" href="<%=openPanel%>login" <%=current(!"register".equals(panel))%>>登录</a>
+<a data-panel="register" href="<%=openPanel%>register" <%=current("register".equals(panel))%>>注册</a>
+</div>
+<% } %>
+<% if(flash!=null && show){ %><p role="status"><%=h(flash)%></p><% } %>
+<% for(String action:signed?new String[]{"create"}:new String[]{"login","register"}){
+boolean registration=action.equals("register");
+%>
+<form method="post" action="app" data-view="<%=action%>" <%=(!signed && registration!="register".equals(panel))?"hidden":""%>>
+<input type="hidden" name="csrf" value="<%=csrf%>">
+<input type="hidden" name="action" value="<%=action%>">
+<% if(signed){ %>
+<label>队名<input name="name" required maxlength="80" placeholder="给队伍取个名字"></label>
+<label>赛事<input name="competition" value="<%=h(event)%>" required maxlength="100" placeholder="填写赛事名称"></label>
+<label>简介<textarea name="description" rows="4" required maxlength="500" placeholder="介绍队伍、分工和想找的队友"></textarea></label>
+<% } else { %>
+<input type="hidden" name="event" value="<%=h(event)%>">
+<label>用户名<input name="username" autocomplete="username" required minlength="2" maxlength="40" placeholder="<%=registration?"2 至 40 个字符":"请输入用户名"%>"></label>
+<label>密码<input name="password" autocomplete="<%=registration?"new":"current"%>-password" type="password" required minlength="8" maxlength="100" placeholder="<%=registration?"至少 8 位密码":"请输入密码"%>"></label>
+<% } %>
+<button class="btn"><%=signed?"创建队伍":registration?"注册":"登录"%> <%=icon("arrow")%></button>
+</form>
+<% } %>
+</dialog>
+</body>
+</html>
+

@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:14696:8080"
+    environment:
+      TEAMUP_DB: "jdbc:h2:file:/data/teamup;DB_CLOSE_ON_EXIT=FALSE"
+    volumes:
+      - teamup-course-data:/data
+volumes:
+  teamup-course-data:
